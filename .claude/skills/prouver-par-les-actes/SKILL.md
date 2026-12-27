@@ -68,6 +68,13 @@ sait : conjoint, parents, âge, hameau. Sinon, ce n'est pas une preuve.
 - Si l'acte contredit l'arbre, **l'acte a raison**, à condition que ce soit bien la bonne personne.
 - Un index ou un relevé tapé par quelqu'un se trompe souvent. Il sert à trouver l'image, jamais à prouver.
 
+- **Lire la marge** : on y ajoute après coup le mariage, le décès, une rectification. La noter.
+
+### Avant de dire « rien trouvé » : la recherche témoin
+Chercher de la même façon (même site, même registre, mêmes filtres) quelqu'un qu'on **sait** présent. S'il ne sort pas non plus,
+c'est la recherche qui ne marche pas (filtre, orthographe, registre incomplet) : elle ne prouve rien. Écrire le témoin dans le
+résultat de `recherche(…)`.
+
 ## 6. Saisir
 Exemple : le mariage de Jules Delaforêt (Sosa 8) et Berthe Orsenne (Sosa 9), qui nomme leurs quatre parents.
 ```python
@@ -92,6 +99,9 @@ enregistrer()
 
 Puis ajouter la transcription à `documents/SOURCES.md`. Après chaque génération : `python3 scripts/saisir.py bilan`.
 
+**Le build refuse des dates impossibles** (enfant né après la mort de son parent, couple dont les vies ne se croisent pas) :
+c'est presque toujours un homonyme. Chercher la bonne personne ou écarter le lien ; ne pas retoucher une date pour faire passer.
+
 ## 7. Garder l'image (facultatif)
 Seulement si le site propose le téléchargement et que la personne est d'accord. `python3 scripts/actes.py cles` donne le nom à
 donner à chaque fichier (`<clé>.jpg`, deuxième page `<clé>__2.jpg`), puis `python3 scripts/actes.py ajouter <dossier>`,
@@ -100,3 +110,12 @@ donner à chaque fichier (`<clé>.jpg`, deuxième page `<clé>__2.jpg`), puis `p
 ## 8. Aller plus vite avec des sous-agents
 Quand il reste beaucoup d'actes datés à lire, donner à chaque sous-agent un lot de 5 à 10 (une zone, un site). Il ne connaît
 rien du dossier : utiliser le texte de `consignes-sous-agent.md`, à côté de cette fiche. Lui cherche et rapporte ; toi seul saisis.
+
+## 9. Vérifier notre fiabilité : la relecture à l'aveugle
+De temps en temps (après un gros lot, ou avant de partager l'arbre), faire relire une dizaine d'actes tirés au sort.
+1. `python3 scripts/relecture.py /tmp/relecture /tmp/cle.json 10` (changer le 4e nombre, la graine, pour un autre tirage).
+2. Lancer un **lecteur neuf** (sous-agent) qui ne reçoit que le chemin de `/tmp/relecture` : ni la clé, ni le dépôt, ni un nom.
+   Le modèle le plus fort pour les actes d'avant 1800.
+3. Comparer avec la clé (un acte peut n'être qu'un appui pour un des liens listés) seulement quand tout est lu : **confirmé**, **détail à corriger** (orthographe, date), **illisible**, ou
+   **autre personne**. Dans ce dernier cas, relire soi-même en agrandissant ; ne pas trancher au vote.
+4. Noter dans `NOTES.md` la date, la graine et les chiffres. Plus d'un acte sur dix faux : resserrer la règle et refaire un tirage.

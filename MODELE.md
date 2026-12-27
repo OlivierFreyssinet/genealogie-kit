@@ -141,7 +141,8 @@ deux numéros et un seul `id`.
 Un champ manquant ou inconnu ; un identifiant en double ou inconnu ; pour une personne vivante, autre chose qu'une année et une
 commune de naissance ; une date mal écrite ; un `status`, `type` ou `confidence` hors liste ; `proven` sans source lue ; un arbre ou un index
 marqué lu ; `confidence` sans `note` ; une relation en double ; deux pères ou deux mères prouvés pour un même enfant ; une recherche incomplète ;
-quelqu'un qui serait son propre ancêtre.
+quelqu'un qui serait son propre ancêtre ; des dates impossibles (`scripts/chronologie.py` : enfant né après la mort de
+son parent, couple dont les vies ne se croisent pas, parent de 10 ans…). Il avertit seulement pour l'improbable.
 
 ## Voir une famille complète
 `exemple/data/` : une famille inventée, avec actes lus, arbre importé, raccord, parent écarté, hypothèse et recherche vide.

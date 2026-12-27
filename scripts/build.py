@@ -9,6 +9,8 @@ from datetime import date as jour
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from chronologie import controler as chronologie
+
 ROOT = Path(__file__).resolve().parent.parent
 MOI = "I1"                                                # la racine de l'arbre
 STATUTS = {"proven": "vérifié", "unverified": "à vérifier", "challenged": "hypothèse", "disproven": "écarté"}
@@ -158,6 +160,11 @@ def controler():
             err.append(f"{nom(i)} ({i}) : source d'un métier absent")
         for f in p.get("facts", []) if not p.get("living") else []:   # idem pour la naissance des vivants
             preuve(f"{nom(i)} ({i})", f)
+    if not err:                                           # les dates, une fois les relations saines
+        impossibles, improbables = chronologie(P, R, nom)
+        err += [f"dates impossibles : {x}" for x in impossibles]
+        if improbables:
+            print(f"Dates improbables : {len(improbables)} à regarder (python3 scripts/chronologie.py)")
     if err:
         sys.exit("Données refusées :\n- " + "\n- ".join(err))
 
