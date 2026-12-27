@@ -17,8 +17,8 @@ arrière-grands-parents ; une première page à regarder ; un plan pour la suite
 ## 2. L'interview
 D'abord les trois choix de CLAUDE.md (langue, pays, vivants), en termes simples.
 Une ou deux questions par message. S'arrêter dès que la personne ne sait plus : ce qui manque se trouvera.
-Les noms des grands-parents, même sans dates, et deux ou trois indices (région, village, métier) suffisent : ne réclamer ni
-papiers ni dates avant de chercher une première trace.
+Demander quelques repères précis (commune, année, actes, noms des arrière-grands-parents), mais commencer avec ce qu'il y a
+et redemander ce qui manque au moment où la recherche en a besoin.
 1. Son prénom, son nom ; ses parents : nom (de naissance pour les femmes), année et commune de naissance ; vivants ?
 2. Les quatre grands-parents : pareil, avec la date et la commune de décès, même vagues. Puis les arrière-grands-parents.
 3. Les papiers à la maison : livret de famille (le plus utile), actes, faire-part, photos annotées, livret

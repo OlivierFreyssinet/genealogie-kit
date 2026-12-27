@@ -48,16 +48,32 @@ Aide officielle : [Getting started with Claude in Chrome](https://support.claude
 Les menus exacts de l'onglet Code ne sont pas décrits par Anthropic : si tu ne trouves pas, demande à Claude, dans la
 conversation : « Aide-moi à relier Claude in Chrome. »
 
-## 4. Ouvrir le dossier du kit
-1. Télécharge [genealogie-kit.zip](https://github.com/OlivierFreyssinet/genealogie-kit/releases/latest/download/genealogie-kit.zip), **dézippe**-le et range le dossier à un endroit que tu retrouveras (Documents, par exemple). Il contient un
-   dossier caché, `.claude`, avec le mode d'emploi de Claude : copie toujours le dossier entier.
-2. Dans l'application Claude, ouvre l'onglet **Code**.
-3. Sous la zone de texte, choisis **Local**, puis clique le sélecteur de dossier, **Open folder…** (ou **Select a folder**), et
-   prends le dossier `genealogie-kit`.
-4. Tout près, tu peux choisir le mode d'autorisation. **Manual** : Claude demande avant chaque modification. **Accept edits** :
-   il modifie les fichiers du dossier sans demander. Ne prends pas **Bypass permissions**.
+## 4. Créer un projet sur le dossier du kit
+Un **projet** garde ta généalogie au même endroit : une conversation principale, où tu parles à un Claude qui coordonne, et des
+fils de travail qu'il lance pour chaque tâche.
 
-Plus de détails : [démarrage de l'application](https://code.claude.com/docs/en/desktop-quickstart).
+1. Télécharge [genealogie-kit.zip](https://github.com/OlivierFreyssinet/genealogie-kit/releases/latest/download/genealogie-kit.zip),
+   **dézippe**-le et range le dossier à un endroit que tu retrouveras (Documents, par exemple). Il contient un dossier caché,
+   `.claude`, avec le mode d'emploi de Claude : copie toujours le dossier entier.
+2. Dans les réglages de l'application, liste **Remote Control** : choisis **Continue and start new sessions**, puis ajoute le
+   dossier `genealogie-kit` à la liste **Folders**. C'est ce qui permet au projet de travailler sur ton ordinateur.
+3. Dans l'onglet **Code**, clique **Projects** à gauche (ou dans **More**), puis **New project**.
+4. **Name** : « Ma généalogie ». Laisse **Project coordinator** activé, puis **Create project**.
+5. Dans les réglages du projet (roue dentée), **General > Project instructions**, colle :
+   « Tout le travail se fait sur mon ordinateur, dans le dossier genealogie-kit, en suivant son CLAUDE.md. Un seul fil à la
+   fois écrit dans data/. »
+6. Au premier message, choisis **Work locally** (menu **+**) ou **Work in a local folder**, et prends le dossier. Si Claude
+   demande l'autorisation de travailler dans ce dossier, accepte.
+
+Pendant qu'il travaille, laisse l'ordinateur allumé et l'application ouverte. Sur ton ordinateur, les fils d'un projet agissent
+en général sans demander confirmation à chaque fichier ou commande.
+
+Les projets sont en **bêta** et arrivent progressivement : si tu ne vois pas **Projects**, inscris-toi sur
+[la liste d'attente](https://claude.com/form/projects) et, en attendant, ouvre simplement le dossier : onglet **Code**,
+**Local**, **Open folder…**. Tout le kit marche aussi comme ça, et ça consomme moins : avec un projet, la limite d'utilisation
+arrive plus vite, surtout avec Pro.
+
+Aide officielle : [les projets](https://code.claude.com/docs/en/claude-projects).
 
 ## 5. Écrire la première phrase
 > **On commence mon arbre.**
@@ -65,15 +81,16 @@ Plus de détails : [démarrage de l'application](https://code.claude.com/docs/en
 Claude te posera d'abord trois choix (la langue, les pays d'origine, montrer ou non les personnes vivantes), puis des questions
 sur ta famille.
 
-## Ce qu'il faut savoir avant : presque rien
-**Les noms de tes grands-parents suffisent pour commencer**, même sans dates précises, avec deux ou trois indices : une région,
-un village, un métier, un souvenir. Dès que Claude retrouve une trace, il remonte à partir d'elle.
+## Les informations à préparer
+Il faut **un point de départ un peu précis** : les noms de tes parents et de tes grands-parents, et quelques repères sûrs (une
+commune, une année même approximative, un métier).
 
-Si tu as davantage sous la main, il ira plus vite et se trompera moins, mais rien de tout ça n'est obligatoire :
-- un livret de famille, des actes, des faire-part, des photos annotées, un livret militaire, des photos de tombes (une simple
-  photo de ces papiers suffit, Claude sait les lire) ;
-- un arbre déjà fait par quelqu'un de la famille ;
-- les souvenirs des anciens : appelle-les tôt, ça peut se faire en cours de route.
+**L'idéal** : quelques actes de naissance (ou le livret de famille) et les noms de tes arrière-grands-parents. Avec ça, la
+recherche part beaucoup plus vite et se trompe moins.
+
+Tu n'as pas tout ? Commence quand même : Claude s'adapte à ce que tu as et te demandera ce qui lui manque. Servent aussi :
+faire-part, photos annotées, livret militaire, photos de tombes, un arbre fait par quelqu'un de la famille, et les souvenirs
+des anciens (appelle-les tôt). Une simple photo d'un papier suffit, Claude sait le lire.
 
 ## Pendant qu'il travaille
 - Laisse Chrome ouvert : tu le verras ouvrir des onglets.
