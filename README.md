@@ -6,6 +6,8 @@ de ce qui est supposé, et te montrer le tout dans de belles pages. Il est vide 
 Claude est l'assistant de la société Anthropic. Ici, il travaille sur ton ordinateur, dans ce dossier, et se sert de ton
 navigateur Chrome pour consulter les sites d'archives. Tu n'as pas besoin de savoir programmer.
 
+![La carte des ancêtres d'une famille inventée](exemple/carte.jpg)
+
 # Démarrer quand on n'a jamais utilisé Claude
 
 Compte une bonne demi-heure la première fois. Les menus d'Anthropic sont en anglais : leurs noms sont recopiés tels quels.
