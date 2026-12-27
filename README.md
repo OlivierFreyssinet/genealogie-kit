@@ -65,14 +65,15 @@ Plus de détails : [démarrage de l'application](https://code.claude.com/docs/en
 Claude te posera d'abord trois choix (la langue, les pays d'origine, montrer ou non les personnes vivantes), puis des questions
 sur ta famille.
 
-## À rassembler avant
-- Le **livret de famille** (le plus utile), le tien, celui de tes parents, de tes grands-parents.
-- Actes, faire-part, photos annotées au dos, livret militaire, médailles, photos de tombes.
-- Sur une feuille : noms (de naissance pour les femmes), dates et communes de tes parents et grands-parents.
-- Un arbre déjà fait par quelqu'un de la famille (fichier GEDCOM ou lien).
-- Les numéros des personnes qui savent : appelle les anciens tôt.
+## Ce qu'il faut savoir avant : presque rien
+**Les noms de tes grands-parents suffisent pour commencer**, même sans dates précises, avec deux ou trois indices : une région,
+un village, un métier, un souvenir. Dès que Claude retrouve une trace, il remonte à partir d'elle.
 
-Une simple photo de ces papiers suffit : Claude sait les lire.
+Si tu as davantage sous la main, il ira plus vite et se trompera moins, mais rien de tout ça n'est obligatoire :
+- un livret de famille, des actes, des faire-part, des photos annotées, un livret militaire, des photos de tombes (une simple
+  photo de ces papiers suffit, Claude sait les lire) ;
+- un arbre déjà fait par quelqu'un de la famille ;
+- les souvenirs des anciens : appelle-les tôt, ça peut se faire en cours de route.
 
 ## Pendant qu'il travaille
 - Laisse Chrome ouvert : tu le verras ouvrir des onglets.
