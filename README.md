@@ -1,5 +1,7 @@
 # Remonter ton arbre avec Claude
 
+[English version](README.en.md)
+
 Ce dossier apprend à Claude à faire ta généalogie : chercher tes ancêtres, lire les vieux actes, distinguer ce qui est prouvé
 de ce qui est supposé, et te montrer le tout dans de belles pages. Il est vide : tu pars de zéro, avec ta famille.
 
