@@ -1,0 +1,9 @@
+[
+{"id": "S1", "type": "tree", "title": "Arbre famille-inventee", "about": "https://example.org/arbre", "read": false},
+{"id": "S2", "type": "record", "title": "Acte de mariage n° 6, Vannes, 7 mai 1964, cote fictive 2 E 4/45, vue 36", "about": "https://example.org/registre/36", "read": true},
+{"id": "S3", "type": "record", "title": "Acte de mariage n° 8, Colmar, 9 mai 1964, cote fictive 2 E 6/45, vue 54", "about": "https://example.org/registre/54", "read": true},
+{"id": "S4", "type": "record", "title": "Acte de mariage n° 10, Vannes, 11 mai 1933, cote fictive 2 E 8/45, vue 72", "about": "https://example.org/registre/72", "read": true},
+{"id": "S5", "type": "record", "title": "Acte de mariage n° 12, Nevers, 13 mai 1933, cote fictive 2 E 10/45, vue 90", "about": "https://example.org/registre/90", "read": true},
+{"id": "S6", "type": "record", "title": "Acte de mariage n° 16, Dijon, 17 mai 1933, cote fictive 2 E 14/45, vue 126", "about": "https://example.org/registre/126", "read": true},
+{"id": "S7", "type": "website", "title": "Fichier Insee des décès (fictif)", "about": "https://example.org/registre/insee", "read": true}
+]

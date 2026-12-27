@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quêtes généalogiques</title>
+<meta name="claude:search" content="Liste de tâches pour une enquête généalogique familiale. On coche ce qui est fait, on ajoute des tâches et des notes, on copie des messages prêts à envoyer. Trois groupes : à faire soi-même, à faire par Claude, quêtes secondaires. Autres noms : to-do list, checklist, suivi de recherches.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#15191c,#f1f0ec);--mute:light-dark(#586067,#a9b0b5);--line:light-dark(#c9ced1,#3d464b);--soft:light-dark(#f3f4f2,#1c2225);--a:#a8321f;--b:#1d4f91;--c:#6d3a7c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;font-weight:800;font-stretch:112%;margin:0;text-wrap:balance}
+.w{max-width:980px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:#1c4443;color:#f6f2e9;padding-block:30px 24px}h1{font-size:clamp(32px,5.4vw,50px)}#sum{margin:8px 0 16px;color:#cfdcd8}
+#bar{display:flex;height:14px;background:#0f2b2c;border-radius:3px;overflow:hidden}#bar i{background:#ffc85a}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:2px solid var(--line);background:none;border-radius:4px;padding:0 14px}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+section{padding-top:36px}h2{font-size:clamp(24px,3.6vw,32px);padding-bottom:12px;border-bottom:4px solid var(--k)}
+ul{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+li>input{width:26px;height:26px;margin:4px 0 0 4px;accent-color:var(--k)}li h3{font-size:18px;font-weight:700;font-stretch:100%;padding-top:4px;line-height:1.3}li p{margin:4px 0 0;max-width:68ch}.why{color:var(--mute)}
+li.ok h3{text-decoration:line-through;color:var(--mute)}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:20px;font-size:20px}details[open]>summary::before{content:"–"}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--soft);padding:14px 16px;border-radius:4px;margin:0 0 8px}
+a{color:inherit;display:inline-block;padding:6px 14px 6px 0;overflow-wrap:anywhere}textarea,#nt{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px}textarea{margin-top:8px;resize:vertical}
+form{display:flex;gap:8px;margin-top:14px}form button{flex:none;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}.rm{border:0;color:var(--mute);padding:0}
+#st{padding:26px 0}footer{padding:40px 0;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><h1>Quêtes généalogiques</h1><p id="sum" aria-live="polite">Chargement des quêtes…</p><div id="bar" aria-hidden="true"><i></i></div></div></header>
+<main class="w"><div id="st" role="status"></div><div id="G" hidden></div>
+<footer>Les cases, les notes et les tâches ajoutées sont enregistrées avec la page. Claude peut les lire et la compléter.</footer></main>
+<script>
+{
+const $=i=>document.getElementById(i),GR=[['toi','À faire de ton côté','#c8482f'],['claude','À faire par Claude','#2f69b5'],['bonus','Quêtes secondaires','#8f5aa3'],['fait','Fait','#6f8f3a']];
+let col=null,T=[];const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const say=m=>{$('st').textContent=m||'';$('st').hidden=!m};
+const save=async(id,d)=>{try{await col.doc(id).update(d);say('')}catch(e){say("L'enregistrement a échoué. Recharge la page et réessaie.")}};
+const nodes=new Map;
+const row=t=>{const li=el('li'),cb=el('input',{type:'checkbox',id:'c-'+t.id}),h=el('h3'),lb=el('label',{htmlFor:'c-'+t.id});h.append(lb);const bd=el('div',{},h),why=el('p',{className:'why'}),lk=el('div'),msg=el('div'),det=el('details'),ta=el('textarea',{rows:2,id:'n-'+t.id,placeholder:'Réponse reçue, cote, idée…'});ta.setAttribute('aria-label','Notes');const sm=el('summary',{textContent:'Notes'});det.append(sm,ta);bd.append(why,lk,msg,det);li.append(cb,bd);
+cb.onchange=()=>save(t.id,{done:cb.checked,doneAt:cb.checked?new Date().toLocaleDateString('fr-FR'):''});ta.onchange=()=>save(t.id,{note:ta.value});
+if(t.own){const x=el('button',{className:'rm',textContent:'Supprimer cette tâche'});x.onclick=()=>col.doc(t.id).delete().catch(()=>say("La suppression a échoué."));det.append(x)}
+return{li,set(t){li.className=t.done?'ok':'';cb.checked=!!t.done;lb.textContent=t.title;why.textContent=[t.done&&t.doneAt?'Fait le '+t.doneAt+'.':'',t.result||t.why||''].filter(Boolean).join(' ');const s=JSON.stringify([t.links,t.msg]);if(s!==this.s){this.s=s;lk.replaceChildren(...(t.links||[]).filter(l=>/^https:\/\//.test(l.url)).map(l=>el('a',{href:l.url,target:'_blank',rel:'noopener',textContent:l.label})));msg.replaceChildren();if(t.msg){const p=el('pre',{textContent:t.msg}),c=el('button',{textContent:'Copier le message'});c.onclick=async()=>{try{await navigator.clipboard.writeText(t.msg);c.textContent='Copié'}catch{getSelection().selectAllChildren(p);c.textContent='Texte sélectionné'}setTimeout(()=>c.textContent='Copier le message',1800)};msg.append(el('details',{},el('summary',{textContent:t.to?'Message prêt, pour '+t.to:'Message prêt'}),p,c))}}
+if(document.activeElement!==ta)ta.value=t.note||'';sm.textContent=t.note?'Notes : '+t.note.slice(0,60):'Notes'}}};
+const lists={};for(const[g,n,k]of GR){const ul=el('ul'),s=el('section',{},el('h2',{textContent:n}),ul);s.style.setProperty('--k',k);lists[g]=[s,ul];$('G').append(s)}
+const f=el('form',{},el('input',{id:'nt',required:true,placeholder:'Ajouter une tâche',maxLength:200}),el('button',{textContent:'Ajouter'}));f.firstChild.setAttribute('aria-label','Nouvelle tâche');f.onsubmit=async e=>{e.preventDefault();const v=$('nt').value.trim();if(!v)return;try{await col.doc('u'+Date.now()).set({title:v,group:'toi',order:900,done:false,own:true});$('nt').value=''}catch{say("L'ajout a échoué.")}};lists.toi[0].append(f);
+const draw=()=>{T.sort((a,b)=>(a.order??999)-(b.order??999));const seen=new Set;for(const t of T){seen.add(t.id);let n=nodes.get(t.id);if(!n)nodes.set(t.id,n=row(t));n.set(t);const ul=lists[t.done?'fait':t.group in lists?t.group:'toi'][1];const prev=T.filter(x=>nodes.get(x.id)?.li.parentNode===ul&&x!==t&&T.indexOf(x)<T.indexOf(t)).pop(),ref=prev?nodes.get(prev.id).li.nextSibling:ul.firstChild;if(ref!==n.li)ul.insertBefore(n.li,ref)}
+for(const[id,n]of nodes)if(!seen.has(id)){n.li.remove();nodes.delete(id)}for(const[g]of GR)lists[g][0].hidden=g!=='toi'&&!lists[g][1].children.length;
+const d=T.filter(t=>t.done).length,m=T.filter(t=>!t.done&&t.group==='toi').length;$('sum').textContent=T.length?`${d} quête${d>1?'s':''} terminée${d>1?'s':''} sur ${T.length}, ${m} à faire de ton côté`:'Aucune quête pour l’instant : ajoute la première';$('bar').firstChild.style.width=(T.length?d/T.length*100:0)+'%';$('G').hidden=false};
+(async()=>{const tm=setTimeout(()=>say("Le chargement est plus long que prévu. Vérifie que tu es bien connecté à claude.ai."),10000);const db=await self.claude?.use('db');if(!db){clearTimeout(tm);$('sum').textContent='';return say("Les tâches ne sont pas accessibles ici. Ouvre la page en étant connecté à claude.ai.")}
+col=db.collection('tasks');col.onSnapshot(s=>{clearTimeout(tm);say('');T=s.docs.map(d=>({...d.data(),id:d.id}));draw()},()=>{clearTimeout(tm);say("Impossible de charger les tâches. Recharge la page.")})})();
+}
+</script></body></html>

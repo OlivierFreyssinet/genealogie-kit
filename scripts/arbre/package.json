@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild src.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=../../site/explorateur/arbre.js" },
+  "dependencies": { "topola": "4.4.1", "d3-selection": "3.0.0", "d3-zoom": "3.0.0" },
+  "devDependencies": { "esbuild": "0.25.0" }
+}
