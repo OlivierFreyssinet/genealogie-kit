@@ -53,5 +53,6 @@
 {"name": "Marinier", "group": "Bras loués", "terms": ["marinier"]},
 {"name": "Matelot", "group": "Bras loués", "terms": ["matelot"]},
 {"name": "Voiturier", "group": "Commerce", "terms": ["voiturier"], "note": "Il transportait des marchandises en charrette."},
-{"name": "Maître de postes", "group": "Commerce", "terms": ["maître de postes", "maitre de postes"], "note": "Il tenait le relais où l'on changeait de chevaux."}
+{"name": "Maître de postes", "group": "Commerce", "terms": ["maître de postes", "maitre de postes"], "note": "Il tenait le relais où l'on changeait de chevaux."},
+{"name": "Juge", "group": "Loi, charges et rentes", "terms": ["juge"]}
 ]

@@ -123,6 +123,9 @@ The subscription gives limited usage, with a **5-hour** limit and a **weekly** l
 2. **It proves**: it reads the actual records, one generation after another.
 3. You watch your tree grow: fan chart, tree, map, occupations.
 
+You can also ask Claude to **re-check the weakest proven links** (it reads the records again and scores each link out of 10),
+or to **split your regions into smaller areas**, which the fan chart then shows in neighbouring colours.
+
 ## What you can ask
 - "Where are we?" · "Continue" · "Show me the fan chart"
 - "Find my maternal grandmother's ancestors" · "Prove the next generation"

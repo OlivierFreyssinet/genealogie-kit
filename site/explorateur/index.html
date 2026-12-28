@@ -12,8 +12,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}[hidden]{display:none!important}
-#app{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 380px}
-#duo{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 380px;min-height:0}#duo>.vue{grid-area:1/1}#duo>#side{grid-area:1/2}
+#app{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 380px}#app>#sub{grid-area:1/1}
+#duo{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 380px;min-height:0}#duo>#sub{grid-area:1/1}#duo>.vue{grid-area:2/1}#duo>#side{grid-area:1/2/3/3}
 @media(max-width:820px){#duo{display:block}}
 </style></head><body>
 <style>
@@ -24,28 +24,28 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}[hidden]{d
 .vue{min-height:0}.vue .att{padding:40px 20px;color:var(--mute)}
 </style>
 <div id="tete"><header id="top"><nav id="tabs" aria-label="Vues"><a href="#eventail">Éventail</a><a href="#arbre">Arbre</a><a href="#carte">Carte</a><a href="#metiers">Métiers</a></nav></header><div id="sub"><button id="back" aria-label="Vue précédente"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l-6 6 6 6"/></svg></button><button id="fwd" aria-label="Vue suivante"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l6 6-6 6"/></svg></button><nav id="crumb" aria-label="Lignée jusqu'à la personne au centre"></nav><div id="chercher"><input id="q" type="search" aria-label="Chercher un ancêtre" placeholder="Chercher un ancêtre" autocomplete="off"><div id="res" aria-live="polite"></div></div></div></div>
-<div id="app"><style>#stage{position:relative;overflow:hidden}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-x pan-y;outline-offset:-4px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+<div id="app"><style>#stage{grid-area:2/1;position:relative;overflow:hidden}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-x pan-y;outline-offset:-4px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
 #entier{position:absolute;right:10px;top:10px;min-height:40px;padding:0 12px;border:1px solid #59646a;border-radius:8px;background:#262d32e6}
 #deg{position:absolute;z-index:3;width:min(330px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;background:#262d32f7;border:1px solid #59646a;border-radius:10px;padding:10px 14px 12px;box-shadow:0 12px 36px #000a;font-size:13px;line-height:1.35;pointer-events:none}
 #deg.fixe{pointer-events:auto}#deg h4{margin:0;font-size:16px}#deg h5{margin:9px 0 2px;font-size:13px;color:var(--mute);font-weight:600}#deg p{margin:2px 0 0}
-#deg div{display:grid;grid-template-columns:minmax(0,1fr) 70px 42px;gap:8px;align-items:center}#deg div span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#deg div i{height:7px;border-radius:4px;background:#414c53;overflow:hidden}#deg div b{display:block;height:100%}#deg div em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+#deg div{display:grid;grid-template-columns:minmax(0,1fr) 56px 42px;gap:8px;align-items:center}#deg div span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#deg div i{height:7px;border-radius:4px;background:#414c53;overflow:hidden}#deg div b{display:block;height:100%}#deg div em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
 @media(max-width:820px){#deg{position:fixed;left:8px!important;top:auto!important;bottom:8px;width:calc(100% - 16px);max-height:62vh}}
 #pin{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;max-width:calc(100% - 20px);background:#f1f3f2;color:#15191c;border-radius:8px;box-shadow:0 6px 20px #0007}#pin button{min-height:40px;padding:0 12px;color:inherit}#pin button:first-child{text-align:start;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#pin button+button{font-size:22px;border-left:1px solid #0002}
-#app.geo{grid-template:minmax(0,1.3fr) minmax(0,1fr) auto/minmax(0,1fr) min(46vw,660px)}.geo #stage{grid-column:1;grid-row:1/3}.geo #side{grid-column:2;grid-row:2/4}.geo #bar{grid-row:3}
-#mini{grid-column:2;grid-row:1;position:relative;overflow:hidden;min-height:0;background:#0f2b2c;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}#mini canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#app.geo{--mh:calc((100dvh - 61px)*.54);grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) min(46vw,660px)}.geo #side{margin-top:var(--mh)}
+#mini{grid-column:2;grid-row:1/4;align-self:start;height:var(--mh);position:relative;overflow:hidden;min-height:0;background:#0f2b2c;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}#mini canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #mini nav{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#mini nav button{flex:none;min-width:34px;min-height:32px;padding:0 10px;font-size:13px;background:#1f2529d9;border:1px solid #59646a;border-radius:8px}
 #mini p{position:absolute;left:8px;right:8px;bottom:8px;margin:0;max-height:34%;overflow:auto;background:#1f2529e6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.45}#mini p button{font-size:13px;padding:2px 0;text-decoration:underline;text-underline-offset:3px}</style>
 <main id="stage"><canvas id="cv" tabindex="0" role="application" aria-label="Roue des ancêtres. Flèche haut pour entrer chez le père ou la mère, gauche et droite pour changer de personne, Entrée pour la mettre au centre, Échap pour redescendre."></canvas><p id="wait">Chargement de l'arbre</p><div id="pin" hidden></div><button id="entier" hidden>Vue entière</button><div id="deg" role="tooltip" hidden></div></main>
 <div id="mini" hidden></div>
 <style>
-#side{grid-row:1/3;grid-column:2;overflow-y:auto;padding:16px 20px 24px;border-left:1px solid var(--line);background:var(--pan)}
+#side{grid-row:1/4;grid-column:2;overflow-y:auto;padding:16px 20px 24px;border-left:1px solid var(--line);background:var(--pan)}
 #chercher{position:relative;flex:none;width:300px;margin-left:auto}#q{width:100%;height:44px;padding:0 12px;border:1px solid #6d787e;border-radius:8px;background:var(--bg);font-size:16px}
 #res{position:absolute;z-index:30;right:0;top:calc(100% + 6px);display:grid;width:max(100%,340px);max-width:calc(100vw - 16px);max-height:min(70vh,520px);overflow:auto;background:var(--pan);border:1px solid #59646a;border-radius:10px;padding:6px 14px 10px;box-shadow:0 12px 36px #000a}#res:empty{display:none}
-.row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:5px 8px;margin-inline:-8px;width:calc(100% + 16px);text-align:start;border-radius:8px;line-height:1.25}.row:hover,.row.on{background:#36404680}.row i{width:12px;height:12px;border-radius:50%}.row small{display:block;color:var(--mute);font-size:13px}.row em{font-style:normal;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:44px;padding:5px 8px;margin-inline:-8px;width:calc(100% + 16px);text-align:start;border-radius:8px;line-height:1.25}.row:hover,.row.on{background:#36404680}.row i{width:12px;height:12px;border-radius:50%}.row small{display:block;color:var(--mute);font-size:13px}
 #who{margin-top:0}#who h2{font-size:26px;line-height:1.08;font-weight:800;margin:0;text-wrap:balance}#who h2 span{font-weight:500;display:block;font-size:18px;margin-bottom:3px}
 #who .k{color:var(--mute);margin:6px 0 0;font-size:15px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:14px 0;font-size:15px}dt{color:var(--mute)}dd{margin:0}
-.lien{display:flex;align-items:center;gap:4px}.lien>.row{flex:1;width:auto;margin-right:0}.lien em{display:none}.lien>span.row{cursor:default}.lien>span.row:hover{background:none}.lien>span.row i{background:#59646a}
+.lien{display:flex;align-items:center;gap:4px}.lien>.row{flex:1;width:auto;margin-right:0}.lien>span.row{cursor:default}.lien>span.row:hover{background:none}.lien>span.row i{background:#59646a}
 .refs{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 2px;max-width:40%}
 #who .compte{color:var(--mute);font-size:13px;margin:18px 0 0}
 .av{font-size:12px;color:#e8c36a;white-space:nowrap;margin-right:2px}
@@ -56,14 +56,20 @@ footer{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;font-si
 </style>
 <aside id="side"><div id="who"></div></aside>
 <style>
-#bar{grid-column:1;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:10px 18px 12px;font-size:14px}
-fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:8px}legend{float:left;color:var(--mute);padding:0}
-.seg{display:flex;border:1px solid #59646a;border-radius:8px;overflow:hidden}.seg button{height:42px;padding:0 12px}.seg button+button{border-left:1px solid #59646a}.seg button[aria-pressed=true]{background:var(--ink);color:#15191c;font-weight:700}
+#bar{grid-area:3/1;position:relative;display:flex;gap:10px;align-items:flex-start;padding:8px 14px;font-size:14px}
+fieldset{border:0;margin:0;padding:0}legend{float:left;width:100%;color:var(--mute);padding:0;margin-bottom:4px}
+#gear,#plus{flex:none;height:40px;border:1px solid #59646a;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:7px}#gear{padding:0 12px;font-weight:600}#plus{width:40px;font-size:22px;line-height:1}#gear:hover,#plus:hover,#gear[aria-expanded=true]{background:var(--pan)}
+/* La roue crantée a sa ligne, au-dessus de la légende. Sur une ligne, la légende garde « + » à sa droite ; dépliée, « − » monte à côté de la roue et la légende prend toute la largeur. */
+#bar{flex-wrap:wrap;row-gap:6px}#key{order:2}#key:not(.court){flex-basis:100%}#plus{margin-left:auto}#key.court~#plus{order:2}#bar:has(>#key.court)::after{content:'';order:1;flex-basis:100%;margin-bottom:-6px}
+#opts{position:absolute;z-index:20;left:14px;bottom:calc(100% - 4px);display:flex;flex-direction:column;gap:14px;width:max-content;max-width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;background:var(--pan);border:1px solid #59646a;border-radius:12px;padding:12px 16px 16px;box-shadow:0 12px 36px #000a}
+#opts header{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px}#opts header button{width:40px;height:40px;margin:-6px -10px -6px 0;font-size:22px}
+.seg{clear:both;display:flex;border:1px solid #59646a;border-radius:8px;overflow:hidden}.seg button{height:40px;padding:0 12px;flex:1}.seg button+button{border-left:1px solid #59646a}#cols{flex-wrap:wrap;gap:6px;border:0;border-radius:0}#cols button{flex:0 0 auto;border:1px solid #59646a;border-radius:8px}.seg button[aria-pressed=true]{background:var(--ink);color:#15191c;font-weight:700}
 #ans{position:relative;width:min(520px,100%);height:32px}#ans div{height:12px;border-radius:6px}#ans small{position:absolute;top:13px;transform:translateX(-50%);font-size:12px}
-#key{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%;min-height:20px;color:var(--mute)}#key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-@media(max-width:820px){html,body{height:auto}body{display:block}#tabs{width:100%;margin:0}#tabs a{flex:1}#v-carte{height:calc(100dvh - 53px)}#v-arbre{height:calc(100dvh - 106px)}#sub{flex-wrap:wrap;padding:4px 6px}#chercher{width:100%}#app{height:auto;display:flex;flex-direction:column}#stage{flex:none}#bar{order:1}#side{order:2}#tete{position:sticky;top:0;background:var(--bg);z-index:4}#top{padding:4px 6px}#stage{height:min(100vw,72vh)}.fan #stage{height:min(72vw,60vh)}#mini{order:0;height:min(78vw,44vh);flex:none;border-left:0;border-top:1px solid var(--line)}#side{border:0;border-top:1px solid var(--line)}#bar{padding:8px 14px 12px}#bar fieldset{flex-wrap:wrap}#cols{max-width:100%;overflow-x:auto;scrollbar-width:none}#cols button{padding:0 9px;flex:none;white-space:nowrap}}
+#key{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;flex:1;min-height:20px;align-self:center;color:var(--mute)}
+#key.court{flex-wrap:nowrap;gap:16px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),#0000);padding-right:20px}#key.court>*{flex:none}#key.court .g b{margin-right:6px}#key.court .g i{margin-right:2px;width:10px}#key #ans{display:block}#key.court #ans{flex:0 0 420px;max-width:calc(100% - 14px);margin-left:14px}#key div{display:flex;flex-wrap:wrap;gap:2px 12px}#key b{font-weight:600;color:var(--ink)}#key .tab{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;width:100%}#key .tab .fin{grid-column:1/-1;margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}#key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:820px){html,body{height:auto}body{display:block}#tabs{width:100%;margin:0}#tabs a{flex:1}#v-carte{height:calc(100dvh - 53px)}#v-arbre{height:calc(100dvh - 106px)}#sub{flex-wrap:wrap;padding:4px 6px}#chercher{width:100%}#app{height:auto;display:flex;flex-direction:column}#stage{flex:none}#bar{order:1;padding:8px 10px}#gear span{display:none}#opts{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:75dvh}#side{order:2;margin-top:0!important}#tete{position:sticky;top:0;background:var(--bg);z-index:4}#top{padding:4px 6px}#stage{height:min(100vw,72vh)}.fan #stage{height:min(72vw,60vh)}#mini{order:0;align-self:auto;height:min(78vw,44vh);flex:none;border-left:0;border-top:1px solid var(--line)}#side{border:0;border-top:1px solid var(--line)}}
 </style>
-<div id="bar"><fieldset><legend>Forme</legend><div class="seg" id="shapes"><button data-v="r" aria-pressed="false">Roue</button><button data-v="f" aria-pressed="true">Éventail</button></div></fieldset><fieldset><legend>Largeur</legend><div class="seg" id="modes"><button data-v="w" aria-pressed="false">Ancêtres connus</button><button data-v="e" aria-pressed="true">Parts égales</button></div></fieldset><fieldset><legend>Couleur</legend><div class="seg" id="cols"><button data-v="b" aria-pressed="true">Branche</button><button data-v="p" aria-pressed="false">Preuve</button><button data-v="s" aria-pressed="false">Siècle</button><button data-v="a" aria-pressed="false">Année de naissance</button><button data-v="m" aria-pressed="false">Métier</button><button data-v="l" aria-pressed="false">Longévité</button><button data-v="c" aria-pressed="false">Géographie</button></div></fieldset><fieldset id="evs" hidden><legend>Lieu de</legend><div class="seg"><button data-ev="0" aria-pressed="true">Naissance</button><button data-ev="1" aria-pressed="false">Mariage</button><button data-ev="2" aria-pressed="false">Décès</button></div></fieldset><div id="key"></div></div>
+<div id="bar"><button id="gear" aria-label="Options d'affichage" aria-expanded="false" aria-controls="opts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2h3.4l.5 2.6 1.7.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.7 2.6.5v3.4l-2.6.5-.7 1.7 1.5 2.2-2.4 2.4-2.2-1.5-1.7.7-.5 2.6h-3.4l-.5-2.6-1.7-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.7-2.6-.5v-3.4l2.6-.5.7-1.7-1.5-2.2 2.4-2.4 2.2 1.5 1.7-.7z"/><circle cx="12" cy="12" r="3.2"/></svg><span id="choix">Options</span></button><div id="opts" role="dialog" aria-label="Options d'affichage" hidden><header>Affichage<button id="ferme" aria-label="Fermer">×</button></header><fieldset><legend>Forme</legend><div class="seg" id="shapes"><button data-v="r" aria-pressed="false">Roue</button><button data-v="f" aria-pressed="true">Éventail</button></div></fieldset><fieldset><legend>Largeur</legend><div class="seg" id="modes"><button data-v="w" aria-pressed="false">Ancêtres connus</button><button data-v="e" aria-pressed="true">Parts égales</button></div></fieldset><fieldset><legend>Couleur</legend><div class="seg" id="cols"><button data-v="c" aria-pressed="true">Géographie</button><button data-v="p" aria-pressed="false">Preuve</button><button data-v="s" aria-pressed="false">Siècle</button><button data-v="m" aria-pressed="false">Métier</button><button data-v="l" aria-pressed="false">Longévité</button><button data-v="b" aria-pressed="false">Branche</button><button data-v="a" aria-pressed="false">Année de naissance</button></div></fieldset><fieldset id="evs" hidden><legend>Lieu de</legend><div class="seg"><button data-ev="0" aria-pressed="true">Naissance</button><button data-ev="1" aria-pressed="false">Mariage</button><button data-ev="2" aria-pressed="false">Décès</button></div></fieldset></div><div id="key"></div><button id="plus" aria-label="Légende détaillée" aria-expanded="false" aria-controls="key">+</button></div>
 </div>
 <div id="duo" hidden><section id="v-arbre" class="vue" aria-label="Arbre" hidden></section></div><section id="v-carte" class="vue" aria-label="Carte" hidden></section><section id="v-metiers" class="vue" aria-label="Métiers" hidden></section>
 <script src="actes.js"></script><script src="carte.js"></script><script src="minicarte.js"></script><script src="metiers.js"></script><script src="arbre.js"></script>
@@ -84,8 +90,11 @@ const HUE=[[18,62],[205,268],[298,350],[112,162]];     // une teinte par grand-p
 // Onglets. Arbre, Carte et Métiers ont leur propre fichier et ne se construisent qu'à la première ouverture.
 let pret;
 let voir=()=>{},tab='eventail';const vues={},ctx={an:0,pret:new Promise(r=>pret=r),go:n=>{onglet('eventail');voir(n);scrollTo(0,0);try{history.replaceState(null,'','#sosa-'+n)}catch{}}};
-const onglet=(t,d)=>{if(vues[tab])vues[tab].then(v=>tab===t||v?.cacher());tab=t;$('app').hidden=t!=='eventail';
- $('duo').hidden=t!=='arbre';(t==='arbre'?$('duo'):$('app')).append($('side'));if(t!=='arbre')ctx.quitter?.();if(t==='eventail')ctx.revenir?.();ctx.rechercher?.();for(const i of['back','fwd','crumb'])$(i).hidden=t!=='eventail';$('sub').hidden=t!=='eventail'&&t!=='arbre';$('res').hidden=true;
+// Sur ordinateur, le fil d'Ariane et la recherche sont au-dessus de la vue seulement : la colonne de droite monte jusqu'aux onglets.
+const large=matchMedia('(min-width:821px)'),ranger=()=>{const o=large.matches?$(tab==='arbre'?'duo':'app'):$('tete');if($('sub').parentNode!==o)o.append($('sub'))};
+large.addEventListener('change',ranger);
+const onglet=(t,d)=>{$('opts').hidden=true;$('gear').setAttribute('aria-expanded',false);if(vues[tab])vues[tab].then(v=>tab===t||v?.cacher());tab=t;$('app').hidden=t!=='eventail';
+ $('duo').hidden=t!=='arbre';(t==='arbre'?$('duo'):$('app')).append($('side'));ranger();if(t!=='arbre')ctx.quitter?.();if(t==='eventail')ctx.revenir?.();ctx.rechercher?.();for(const i of['back','fwd','crumb'])$(i).hidden=t!=='eventail';$('sub').hidden=t!=='eventail'&&t!=='arbre';$('res').hidden=true;
  for(const a of $('tabs').children)a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  for(const v of['arbre','carte','metiers']){const e=$('v-'+v);e.hidden=v!==t;if(v!==t)continue;
   if(vues[v])vues[v].then(o=>o?.montrer());
@@ -124,7 +133,7 @@ const same=p=>p.id??=p.n,twins=new Map;
 for(const p of N)if(p.st!=='v')twins.set(same(p),[...(twins.get(same(p))||[]),p]);
 pret({M,nom:p=>((p.usage||p.given)+' '+p.sur).trim()});
 for(let i=N.length;i--;){const p=N[i];p.raw=0;p.set=new Set;p.hyp=0;p.max=0;p.gen=0;p.old=[];
- for(const k of kids(p)){p.raw+=1+k.raw;p.max=Math.max(p.max,1+k.max);if(k.st!=='h')p.gen=Math.max(p.gen,1+k.gen);p.hyp+=k.hyp+(k.st==='h');for(const s of k.set)p.set.add(s);if(k.st!=='h'&&k.st!=='v')p.set.add(same(k));p.old.push(...k.old,...(k.st!=='h'&&year(k.b)?[k]:[]))}
+ for(const k of kids(p)){p.raw+=1+k.raw;p.max=Math.max(p.max,1+k.max);if(k.st!=='h')p.gen=Math.max(p.gen,1+k.gen);p.hyp+=k.hyp+(k.st==='h');for(const s of k.set)p.set.add(s);if(k.st!=='h'&&k.st!=='v')p.set.add(same(k));p.old.push(...k.old,...(k.st==='o'&&!k.av?.includes('b')&&year(k.b)?[k]:[]))}
  p.old=[...new Map(p.old.sort((a,b)=>year(a.b)-year(b.b)).map(o=>[same(o),o])).values()].slice(0,3)}
 for(const p of N)p.cnt=p.set.size;
 // Couleur par famille de métier ; la première citée l'emporte. metiers.json ne donne qu'un numéro par personne, ses doubles suivent.
@@ -139,7 +148,7 @@ for(const p of N){const d=depth(p.n);
  p.cp=p.st==='v'?'#87939a':PROOF[p.st][1];p.cm=p.st==='v'?'#87939a':p.st==='h'?GRIS:Vues.familles[FAM.get(same(p))]||SANS;const v=p.vie=vecu(p);p.cl=p.st==='v'?'#87939a':p.st==='h'?GRIS:v?.faux?FAUX:!v||v.borne?SANS:AGES.findLast(x=>v.a>=x[0])[2];const y=year(p.b);p.cs=y?CENT.find(c=>y>=c[0]*100||!c[0])[2]:'#5d676d';p.ca=y?teinte(y):'#5d676d';
  Object.assign(p,{a0:0,a1:0,r:0,o:0})}
 
-const S={f:1,sel:0,hov:0,mode:'e',col:'b',shape:'f',pin:0,zone:null};let hist=[1],at=0,anim=null,queue=[],units=1,uA=1,uB=1,sh=0,hA=0,hB=0,W=0,H=0,lab=1;
+const S={f:1,sel:0,hov:0,mode:'e',col:'c',shape:'f',pin:0,zone:null};let hist=[1],at=0,anim=null,queue=[],units=1,uA=1,uB=1,sh=0,hA=0,hB=0,W=0,H=0,lab=1;
 const cv=$('cv'),cx=cv.getContext('2d');
 const uf=u=>u<=3?Math.max(0,u):3+(u-3)*.55;             // après les deux anneaux lisibles : trois larges, puis des fins
 const span=f=>Math.max(1,uf(M.get(f).max-2));
@@ -263,8 +272,15 @@ const tag=(g,s)=>{const p=vue.z>1?cadre(g,fenetre(g),s):s,a=ang(g,(p.a0+p.a1)/2)
  cx.beginPath();cx.moveTo(X,Y);cx.lineTo(Math.max(x+8,Math.min(x+w-8,X)),y>Y?y:y+26);cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.stroke();cx.beginPath();cx.arc(X,Y,3,0,TAU);cx.fillStyle='#fff';cx.fill();
  cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,26,7):cx.rect(x,y,w,26);cx.fillStyle='#f1f3f2';cx.fill();cx.strokeStyle='#15191c';cx.lineWidth=1;cx.stroke();cx.fillStyle='#15191c';cx.font=f;cx.fillText(t,x+w/2,y+13.5)};
 // ---------- Mode « Carte » : la petite carte à côté de la roue
-const REG={},TEINTES_REG=['oklch(.8 .13 232)','oklch(.82 .14 165)','oklch(.76 .16 35)','oklch(.82 .14 310)','oklch(.87 .15 95)','oklch(.7 .17 5)','#f1f3f2'],AILLEURS=['Ailleurs','oklch(.72 .08 130)'];
-let GEO=null,mini=null,loading=null;const LIEU=new Map,reg=i=>REG[GEO.places[i][1]]||AILLEURS,lieu=p=>LIEU.get(same(p));
+// Géographie : une teinte par région (département, ou « région, pays » à l'étranger), donnée par places.json. data/pays.json,
+// facultatif, découpe une région en petits pays, dans des teintes voisines. Rien n'est écrit ici sur une région en particulier.
+const TEINTES=[[.8,.13,232],[.82,.14,165],[.76,.16,35],[.82,.14,310],[.87,.15,95],[.7,.17,5],[.95,.01,180],[.72,.12,285],[.8,.12,125],[.77,.1,65]],
+ VOISINES=[[0,0,0],[-.1,.01,22],[.1,-.05,-27],[-.17,-.01,-17],[-.05,-.05,42],[.05,0,12]],AUTRE='oklch(.72 .03 200)';
+const REG=new Map,teinter=()=>{const n=new Map;for(const g of GEO.people){const l=GEO.places[g[3]];if(!l)continue;const d=l[1],z=l[4];
+   const r=n.get(d)||n.set(d,{n:0,sans:0,z:new Map}).get(d);r.n++;z?r.z.set(z,(r.z.get(z)||0)+1):r.sans++}
+ REG.clear();[...n].sort((a,b)=>b[1].n-a[1].n).forEach(([d,r],i)=>{const t=TEINTES[i],teinte=([l,c,h])=>`oklch(${Math.min(.96,t[0]+l).toFixed(2)} ${Math.max(.005,t[1]+c).toFixed(3)} ${(t[2]+h+360)%360})`;
+  REG.set(d,{col:t?teinte(VOISINES[0]):AUTRE,zones:new Map(t?[...r.z].sort((a,b)=>b[1]-a[1]).map(([z],k)=>[z,teinte(VOISINES[(k+(r.sans?1:0))%VOISINES.length])]):[])})})};
+let GEO=null,mini=null,loading=null;const LIEU=new Map,reg=i=>{const[,d,,,z]=GEO.places[i],g=REG.get(d),pre=d.split(',')[0];return[z?pre+' : '+z:pre,g?.zones.get(z)||g?.col||AUTRE,pre,z]},lieu=p=>LIEU.get(same(p));
 let evVu=0;
 const placer=()=>{evVu=ctx.ev||0;LIEU.clear();
  for(const g of GEO.people){const p=M.get(g[8]),i=evVu?g[9+evVu]??-1:g[3];if(p&&i>=0)LIEU.set(same(p),i)}
@@ -276,9 +292,10 @@ const placer=()=>{evVu=ctx.ev||0;LIEU.clear();
 $('evs').addEventListener('click',v=>{const b=v.target.closest('[data-ev]');if(!b||anim)return;ctx.ev=+b.dataset.ev;placer()});
 ctx.revenir=()=>{if(GEO&&(ctx.ev||0)!==evVu)placer()};
 const loadGeo=()=>loading||=Promise.all(['fonds.json','carte.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()}))).then(d=>{GEO=Object.assign({},...d);
- {const n={};for(const g of GEO.people){const r=GEO.places[g[3]][1];n[r]=(n[r]||0)+1}
-  Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,TEINTES_REG.length).forEach((r,i)=>REG[r]=[r,TEINTES_REG[i]])}
- mini=Vues.mini($('mini'),GEO,zone);placer()}).catch(e=>{console.error(e);loading=null;$('mini').textContent="La carte n'a pas pu être chargée."});
+ teinter();
+ mini=Vues.mini($('mini'),GEO,zone);placer();if(!GEO.people.length)sansCarte()}).catch(e=>{console.error(e);loading=null;$('mini').textContent="La carte n'a pas pu être chargée.";sansCarte()});
+// Arbre sans commune située, ou fonds de carte pas encore dessinés (scripts/fonds.py) : on revient aux couleurs par branche.
+const sansCarte=()=>{if(S.col!=='c')return;S.col='b';press();key();panel();draw()};
 let zkey='';
 const zone=(places,locked)=>{const k=places?places.join()+locked+S.f:'';if(k===zkey)return;zkey=k;
  if(!places){S.zone=null;mini.dire('');draw();return}
@@ -332,7 +349,7 @@ const hit=v=>{const b=cv.getBoundingClientRect(),g=zg(),x=v.clientX-b.left-g.x,y
  let a=(Math.atan2(y,x)-g.st)/TAU;a=(a-Math.floor(a))*TAU/g.turn;if(a>=1)return 0;let p=M.get(S.f);
  while(p){p=kids(p).find(k=>a>=k.a0&&a<k.a1);if(p&&r<rad(g,p.r+1))return p.n}return 0};
 const hover=n=>{if(anim||n===S.hov)return;S.hov=n;cv.style.cursor=n>0||n===-1&&S.f>1?'pointer':'';panel();draw()};
-const row=(p,tag)=>`<button class="row" data-go="${p.n}"><i style="background:${colr(p)}"></i><span>${p.sur?esc(p.usage||p.given)+' <b>'+esc(p.sur)+'</b>':esc(p.usage||p.given)}<small>${esc([tag,life(p)].filter(Boolean).join(', '))}</small></span><em>${p.cnt?fr(p.cnt):''}</em></button>`;
+const row=(p,tag)=>`<button class="row" data-go="${p.n}"><i style="background:${colr(p)}"></i><span>${p.sur?esc(p.usage||p.given)+' <b>'+esc(p.sur)+'</b>':esc(p.usage||p.given)}<small>${esc([tag,life(p)].filter(Boolean).join(', '))}</small></span></button>`;
 const REL=['','','Grand-père','Arrière-grand-père'],RELF=['','','Grand-mère','Arrière-grand-mère'];
 let shown='';
 const panel=()=>{
@@ -367,18 +384,59 @@ const panel=()=>{
  if(vie)html+=`<details><summary>Notes et recherches</summary>${vie}</details>`;
  if(tw2.length)html+=`<h3>Aussi ancêtre par une autre branche</h3>${tw2.map(t=>row(t,(n%2?'mère':'père')+' de '+of(t))).join('')}`;
  html+=F.liste();
- if(p.old.length&&p.cnt>6)html+=`<h3>Les plus anciens nés à une date connue</h3>${p.old.map(o=>row(o)).join('')}`;
+ if(p.old.length&&p.cnt>6)html+=`<h3>Les plus anciens prouvés, nés à une date connue</h3>${p.old.map(o=>row(o)).join('')}`;
  if(p.cnt)html+=`<p class="compte">${fr(p.cnt)} ancêtre${p.cnt>1?'s':''} connu${p.cnt>1?'s':''} en remontant ${p.gen} génération${p.gen>1?'s':''}${p.hyp?`, plus ${p.hyp} en hypothèse`:''}</p>`;
  $('who').innerHTML=html}
  const path=[];for(let x=S.f;x;x>>=1)path.unshift(x);const ck=path.join();if($('crumb').dataset.k!==ck){$('crumb').dataset.k=ck;$('crumb').innerHTML=path.map(x=>`<button data-go="${x}">${esc(name(M.get(x)))}</button>`).join('');$('crumb').scrollLeft=1e5}
  $('back').disabled=at<1;$('fwd').disabled=at>=hist.length-1};
 const ages=()=>{const n={},u=new Set;for(const p of N)if(p.st!=='v'&&p.st!=='h'&&!u.has(same(p))){u.add(same(p));n[p.cl]=(n[p.cl]||0)+1}
  return[...AGES.map(x=>[x[1]+' : '+fr(n[x[2]]||0),x[2]]),['Âge inconnu : '+fr(n[SANS]||0),SANS],...(n[FAUX]?[['Âge improbable : '+fr(n[FAUX]),FAUX]]:[]),['Vivants','#87939a'],['Hypothèse',GRIS],['Hachures : âge estimé',HACHE+AGES[4][2]]]};
-const lieux=()=>{if(!GEO)return[];const c=new Map,u=new Set;for(const p of N)if(p.st!=='v'&&p.st!=='h'&&!u.has(same(p))){u.add(same(p));const i=lieu(p),k=i===undefined?'?':reg(i)[0];c.set(k,(c.get(k)||0)+1)}
- return[...[...Object.values(REG),AILLEURS].filter(r=>c.get(r[0])).map(r=>[r[0]+' '+fr(c.get(r[0])),r[1]]),['Lieu inconnu '+fr(c.get('?')||0),SANS],['Hypothèse',GRIS]]};
+// La légende regroupe les petits pays sous leur région : d'abord les régions découpées, une ligne chacune, de la plus peuplée
+// à la moins peuplée, puis les autres réunies. Sans data/pays.json, il ne reste que cette dernière ligne.
+const lieux=()=>{if(!GEO)return'';const c=new Map,u=new Set;let inconnu=0;for(const p of N)if(p.st!=='v'&&p.st!=='h'&&!u.has(same(p))){u.add(same(p));const i=lieu(p);if(i===undefined){inconnu++;continue}
+  const[nom,col,pre,z]=reg(i),cle=GEO.places[i][1],g=c.get(cle)||c.set(cle,{pre,n:0,z:new Map}).get(cle),o=g.z.get(nom)||g.z.set(nom,[z,col,0]).get(nom);o[2]++;g.n++}
+ const puce=(t,col)=>`<span><i style="background:${col}"></i>${esc(t)}</span>`,tri=g=>[...g.z.values()].sort((a,b)=>b[2]-a[2]),G=[...c.values()].sort((a,b)=>b.n-a.n);
+ const dec=G.filter(g=>tri(g).some(o=>o[0])),seules=G.filter(g=>!dec.includes(g));
+ // Version courte : le nom de la région et les teintes de ses petits pays.
+ if(!etendue)return[...dec,...seules].map(g=>`<span class="g"><b>${esc(g.pre)}</b>${tri(g).map(o=>`<i style="background:${o[1]}" title="${esc((o[0]||g.pre)+' '+fr(o[2]))}"></i>`).join('')}</span>`).join('');
+ const ligne=(t,h)=>`<b>${esc(t)}</b><div>${h}</div>`,detail=g=>ligne(g.pre,tri(g).map(o=>puce((o[0]||'autre')+' '+fr(o[2]),o[1])).join(''));
+ return`<div class="tab">${dec.map(detail).join('')}${seules.length?ligne(dec.length?'Autres':'Régions',seules.map(g=>puce(g.pre+' '+fr(g.n),tri(g)[0][1])).join('')):''}<div class="fin">${puce('Lieu inconnu '+fr(inconnu),SANS)+puce('Hypothèse',GRIS)}</div></div>`};
 const frise=()=>{const A=ANS[0][0],Z=ANS.at(-1)[0],pos=y=>((y-A)/(Z-A)*100).toFixed(1)+'%',stops=[];for(let y=A;y<=Z;y+=10)stops.push(teinte(y)+' '+pos(y));
  return`<div id="ans"><div style="background:linear-gradient(90deg,${stops.join()})"></div>${[1500,1600,1700,1800,1900].map(y=>`<small style="left:${pos(y)}">${y}</small>`).join('')}</div><span><i style="background:#5d676d"></i>Naissance inconnue</span>`};
-const key=()=>{if(S.col==='a'){$('key').innerHTML=frise();return}const f=[4,5,6,7].map(n=>M.get(n));$('key').innerHTML=(S.col==='b'?[...f.filter(Boolean).map(p=>[p.sur,p.cb]),['Hypothèse : teinte éteinte','oklch(.62 .055 60)']]:S.col==='p'?Object.values(PROOF):S.col==='m'?[...Object.entries(Vues.familles).map(([f,c])=>[f+' '+fr(NF[f]||0),c]),['Métier inconnu '+fr(M.get(1).cnt-FAM.size),SANS],['Hypothèse',GRIS]]:S.col==='l'?ages():S.col==='c'?lieux():[...CENT.map(c=>[c[1]==='avant 1600'?'Né avant 1600':'Né au '+c[1],c[2]]),['Naissance inconnue','#5d676d']]).map(x=>`<span><i style="background:${x[1]}"></i>${esc(x[0])}</span>`).join('')};
+const legende=()=>{if(S.col==='a'||S.col==='c'){$('key').innerHTML=S.col==='a'?frise():lieux();return}const f=[4,5,6,7].map(n=>M.get(n));$('key').innerHTML=(S.col==='b'?[...f.filter(Boolean).map(p=>[p.sur,p.cb]),['Hypothèse : teinte éteinte','oklch(.62 .055 60)']]:S.col==='p'?Object.values(PROOF):S.col==='m'?[...Object.entries(Vues.familles).map(([f,c])=>[f+' '+fr(NF[f]||0),c]),['Métier inconnu '+fr(M.get(1).cnt-FAM.size),SANS],['Hypothèse',GRIS]]:S.col==='l'?ages():[...CENT.map(c=>[c[1]==='avant 1600'?'Né avant 1600':'Né au '+c[1],c[2]]),['Naissance inconnue','#5d676d']]).map(x=>`<span><i style="background:${x[1]}"></i>${esc(x[0])}</span>`).join('')};
+// La légende tient sur une ligne ; « + » la déplie (choix gardé d'une visite à l'autre). La frise des années n'a qu'une forme.
+let etendue=false;try{etendue=localStorage.getItem('legende')==='1'}catch{}
+const key=()=>{legende();const frise=S.col==='a';$('key').classList.toggle('court',!etendue||frise);$('plus').hidden=frise;$('plus').textContent=etendue?'−':'+';$('plus').setAttribute('aria-expanded',etendue);$('plus').setAttribute('aria-label',etendue?'Réduire la légende':'Légende détaillée');
+ const c=$('cols').querySelector('[data-v="'+S.col+'"]').textContent,e=S.col==='c'&&evVu?[,'mariage','décès'][evVu]:'';$('choix').textContent=e?c+', '+e:c};
+// La légende qui se déplie et la colonne qui change de largeur quand la carte apparaît ou disparaît glissent au lieu de sauter.
+// La roue est dessinée une fois à sa taille d'arrivée puis mise à l'échelle par le navigateur : la redessiner à chaque image
+// saccade. La carte garde sa plus grande taille pendant le trajet : on la découvre.
+let finir=()=>{},gel=false;
+const anime=change=>{
+ finir();
+ if(still.matches||tab!=='eventail')return change();
+ const side=$('side'),mini=$('mini'),k=$('key'),glissades=[],avant={k:k.offsetHeight,carte:!mini.hidden,w:side.offsetWidth,mt:getComputedStyle(side).marginTop,mw:mini.offsetWidth,mh:mini.offsetHeight};
+ change();
+ const carte=!mini.hidden,opt={duration:280,easing:'cubic-bezier(.3,0,.2,1)'},va=(e,de,a)=>glissades.push(e.animate([de,a],opt)),h=k.offsetHeight;
+ const w=side.offsetWidth,mt=getComputedStyle(side).marginTop,mw=carte?mini.offsetWidth:avant.mw,mh=carte?mini.offsetHeight:avant.mh;
+ size();gel=true;cv.style.objectFit='contain';
+ if(h!==avant.k){const f={overflow:'hidden',alignSelf:'flex-start'};va(k,{...f,height:avant.k+'px'},{...f,height:h+'px'})}
+ if(carte!==avant.carte){
+  mini.hidden=false;Object.assign(mini.style,{width:mw+'px',height:mh+'px'});
+  const cache={clipPath:'inset(0 0 100% 0)',marginBottom:large.matches?'0px':-mh+'px'},montre={clipPath:'inset(0 0 0% 0)',marginBottom:'0px'};
+  va(mini,carte?cache:montre,carte?montre:cache);
+  if(large.matches){va($('app'),{gridTemplateColumns:`minmax(0px,1fr) ${avant.w}px`},{gridTemplateColumns:`minmax(0px,1fr) ${w}px`});va(side,{marginTop:avant.mt},{marginTop:mt})}}
+ // Départ après l'image où la roue vient d'être redessinée, sinon ce temps de calcul mange le début du trajet.
+ for(const g of glissades)g.pause();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(finir===fin)for(const g of glissades)g.play()}));
+ const fin=finir=()=>{if(finir!==fin)return;finir=()=>{};for(const g of glissades)g.cancel();gel=false;cv.style.objectFit=mini.style.width=mini.style.height='';mini.hidden=S.col!=='c';size()};
+ Promise.all(glissades.map(g=>g.finished)).then(fin,()=>{})};
+const deplier=v=>anime(()=>{etendue=v;try{localStorage.setItem('legende',v?'1':'0')}catch{}key()});
+$('plus').onclick=()=>deplier(!etendue);$('key').onclick=()=>{if(!etendue&&S.col!=='a')deplier(true)};
+// Les options s'ouvrent au-dessus de la roue crantée, et se ferment en cliquant ailleurs ou avec Échap.
+const options=v=>{$('opts').hidden=!v;$('gear').setAttribute('aria-expanded',v)};
+$('gear').onclick=()=>options($('opts').hidden);$('ferme').onclick=()=>{options(false);$('gear').focus()};
+addEventListener('pointerdown',v=>{if(!v.target.closest?.('#opts,#gear'))options(false)});
+addEventListener('keydown',v=>{if(v.key==='Escape'&&!$('opts').hidden){v.stopPropagation();v.preventDefault();options(false);$('gear').focus()}},true);
 const press=()=>{$('app').classList.toggle('fan',S.shape==='f');$('app').classList.toggle('geo',S.col==='c');$('mini').hidden=S.col!=='c';$('evs').hidden=S.col!=='c'||!(GEO?.people[0]?.length>10);if(S.col==='c')loadGeo();else if(S.zone){mini?.liberer();S.zone=null}for(const[b,v]of[['modes',S.mode],['cols',S.col],['shapes',S.shape]])for(const x of $(b).children)x.setAttribute('aria-pressed',x.dataset.v===v)};
 
 // ---------- Zoom de la roue : molette ou pincement, sans changer de génération ni de personne au centre.
@@ -434,7 +492,7 @@ ctx.fiche=x=>{S.ext=x;panel()};ctx.quitter=()=>{if(S.ext){S.ext=null;panel()}};
 ctx.verrou=n=>{if(n===undefined)return S.pin;if(n!==S.pin)pin(n)};
 $('modes').onclick=v=>{const m=v.target.dataset.v;if(!m||m===S.mode||anim)return;S.mode=m;press();move(S.f,700)};
 $('shapes').onclick=v=>{const m=v.target.dataset.v;if(!m||m===S.shape||anim)return;S.shape=m;try{localStorage.setItem('forme-2',m)}catch{}press();fit();move(S.f,700)};
-$('cols').onclick=v=>{const m=v.target.dataset.v;if(!m)return;S.col=m;press();key();panel();draw()};
+$('cols').onclick=v=>{const m=v.target.dataset.v;if(!m)return;anime(()=>{S.col=m;press();key();panel();draw()})};
 const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const look=()=>{const q=nz($('q').value.trim()).split(/\s+/);if(q.join('').length<2){$('res').textContent='';return}const colle=t=>q.every(w=>nz(t).includes(w)),s=new Set,f=N.filter(p=>p.st!=='v'&&colle(name(p)+' '+p.given)&&!s.has(same(p))&&s.add(same(p)));
  // L'onglet Arbre montre aussi les frères, sœurs et cousins : la recherche les y trouve.
@@ -448,7 +506,7 @@ for(const e of['focus','input','click'])$('q').addEventListener(e,()=>$('res').h
 for(const e of['pointerdown','focusin'])addEventListener(e,v=>{if(!v.target.closest?.('#chercher'))$('res').hidden=true});
 $('chercher').addEventListener('keydown',v=>{if(v.key==='Escape'){v.stopPropagation();$('res').hidden=true}});
 const fit=()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||w===W&&h===H)return false;W=w;H=h;const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;return true};
-const size=()=>{if(!fit())return;cadrer();if(!anim)place();draw()};
+const size=()=>{if(gel||!fit())return;cadrer();if(!anim)place();draw()};
 const boot=d=>{const m=/^#sosa-(\d+)$/.exec(location.hash),f=+(d?.f||m?.[1]||1);if(d?.mode)S.mode=d.mode;if(d?.col)S.col=d.col;if(d?.pin&&M.has(d.pin))S.pin=d.pin;let m0=d?.shape;try{m0??=localStorage.getItem('forme-2')}catch{}if(m0==='r'||m0==='f')S.shape=m0;const p=M.get(f);S.f=p?.max?f:p?f>>1:1;if(p&&!p.max)S.sel=f;hist=[S.f];
  $('wait').remove();press();chip();key();panel();size();const ro=new ResizeObserver(size);ro.observe($('stage'));document.fonts?.ready.then(()=>{W8.clear();if(!anim&&W)place();draw()});voir=n=>{size();if(!anim)go(n)};if(d?.q){$('q').value=d.q;look()}};
 etat=()=>({pin:S.pin,f:S.sel||S.f,mode:S.mode,col:S.col,shape:S.shape,q:$('q').value});boot(D0)};

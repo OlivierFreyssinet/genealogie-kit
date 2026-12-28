@@ -61,9 +61,28 @@ Chaque fichier contient **un objet par ligne**, pour que les changements se reli
 | `status`, `sources` | `ParentChild` | voir « Le statut de preuve » |
 | `confidence`, `note` | non | solidité d'un raccord à un arbre publié, et pourquoi (voir plus bas). `confidence` exige `note` |
 | `facts` | non | `Couple` seulement : le mariage |
+| `reviews` | non | `ParentChild` seulement : les contrôles d'un lien déjà prouvé (voir « Les vérifications ») |
 
 Deux pères possibles : deux relations. Le prouvé s'affiche, sinon le premier de la liste ; l'autre est signalé sur la fiche.
 Frères, sœurs et cousins sont des personnes ordinaires, reliées à leurs parents.
+
+## Les vérifications
+Repasser sur un lien déjà prouvé se note dans `reviews`, sur la relation `ParentChild` : une entrée par passage, la dernière
+compte, on n'efface pas les autres. `saisir.py` le fait avec `verifier(…)`.
+```json
+"reviews": [{"date": "2026-03-04", "sources": ["S12"], "reading": 4, "identity": 4, "support": 1, "score": 9,
+             "result": "confirmed", "comment": "Acte relu en image. Homonyme cherché dans les tables 1830-1840 : aucun."}]
+```
+`sources` : les actes **relus en image** ce jour-là. `score` est la somme des trois notes :
+
+| Note | Question | Barème |
+|---|---|---|
+| `reading` sur 4 | L'acte dit-il que A est le parent de B ? | 4 : noms lus sans hésiter ; 3 : un mot douteux sans autre lecture plausible ; 2 : un nom vraiment incertain ; 0 : l'acte ne le dit pas |
+| `identity` sur 4 | L'enfant de l'acte est-il bien notre ancêtre ? | 4 : établi par le conjoint, un autre acte ou une date exacte ; 3 : indices solides et aucun homonyme trouvé ; 2 : plausible seulement ; 0 : contredit |
+| `support` sur 2 | Un autre acte lu, indépendant, dit-il la même chose ? | 2 : oui, il nomme le même parent ; 1 : il va dans le même sens (âge, témoin, hameau) ; 0 : rien |
+
+`result` : `confirmed` (au moins 3 en lecture et en identité), `doubtful`, `refuted`. Un lien `doubtful` repasse en
+`unverified`, un lien `refuted` en `disproven` ; leurs sources restent. Le build refuse le contraire.
 
 ## Un fait
 `{"type": "Birth", "date": "3 mars 1835", "place": "La Combe, Beaune", "status": "proven", "sources": ["S12"]}`
@@ -128,6 +147,10 @@ deux numéros et un seul `id`.
   ```
   `region` : le département en France, la région ailleurs. `pays` : en français ou en anglais, « France » si absent. Une ancienne
   paroisse peut avoir sa clé et le `name` de la commune actuelle. `name`, `region`, `lat` et `lon` sont obligatoires.
+- **`pays.json`** (facultatif, `{}` au départ) : les **petits pays** d'une région, pour la couleur Géographie de l'éventail.
+  `{"Côte-d'Or": {"Dijonnais": ["Dijon"], "Auxois": ["Semur-en-Auxois"]}}`. La première clé est la `region` de `places.json`,
+  puis le nom du petit pays, puis ses communes (leur `name`). Sans ce fichier, ou pour une région qui n'y est pas, une couleur
+  par région. Une région découpée dont une commune manque : le build la signale.
 - **`occupations.json`** : `{"name": "Tonnelier", "group": "Bois, fer et pierre", "terms": ["tonnelier"], "note": "…"}`. Range les
   métiers par famille pour l'onglet Métiers. `terms` : les mots reconnus, en minuscules. `group` : Terre ;
   Moulin et table ; Fil et cuir ; Bois, fer et pierre ; Commerce ; Bras loués ; Loi, charges et rentes.
@@ -141,7 +164,7 @@ deux numéros et un seul `id`.
 Un champ manquant ou inconnu ; un identifiant en double ou inconnu ; pour une personne vivante, autre chose qu'une année et une
 commune de naissance ; une date mal écrite ; un `status`, `type` ou `confidence` hors liste ; `proven` sans source lue ; un arbre ou un index
 marqué lu ; `confidence` sans `note` ; une relation en double ; deux pères ou deux mères prouvés pour un même enfant ; une recherche incomplète ;
-quelqu'un qui serait son propre ancêtre ; des dates impossibles (`scripts/chronologie.py` : enfant né après la mort de
+quelqu'un qui serait son propre ancêtre ; une vérification incomplète, mal notée ou contraire au statut du lien ; des dates impossibles (`scripts/chronologie.py` : enfant né après la mort de
 son parent, couple dont les vies ne se croisent pas, parent de 10 ans…). Il avertit seulement pour l'improbable.
 
 ## Voir une famille complète

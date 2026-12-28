@@ -42,8 +42,10 @@ def ajouter(dossier):
     index = json.loads(INDEX.read_text("utf-8")) if INDEX.exists() else {}
     par_cle = {}
     for s in sources():
-        if s["type"] == "record" and s["read"] and cle(s):
-            par_cle.setdefault(cle(s), []).append(s["id"])
+        if s["type"] == "record" and s["read"]:
+            # <id de source>.jpg marche aussi (S12.jpg), pour les sites sans lien ou dont l'adresse ne donne rien de stable
+            for k in filter(None, (cle(s), s["id"])):
+                par_cle.setdefault(k, []).append(s["id"])
     ORIG.mkdir(parents=True, exist_ok=True)
     for f in sorted(Path(dossier).glob("*.jpg")):
         k = f.stem.split("__")[0]

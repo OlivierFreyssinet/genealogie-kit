@@ -133,6 +133,8 @@ consomme beaucoup.
 ## Ce que tu peux lui demander
 - « Où on en est ? » · « Continue » · « Montre-moi l'éventail »
 - « Trouve les ancêtres de ma grand-mère maternelle » · « Prouve la génération suivante »
+- « Vérifie les liens prouvés les plus fragiles » : il relit les actes et note chaque lien sur 10
+- « Découpe nos régions en petits pays » : la couleur Géographie de l'éventail les distingue
 - « Qui a fait la guerre de 14 ? » · « Trouve mes cousins » · « Est-ce qu'on a des nobles ? »
 - « Prépare un mail pour la mairie de… » · « Fais-moi la liste de ce que je dois demander à ma famille »
 

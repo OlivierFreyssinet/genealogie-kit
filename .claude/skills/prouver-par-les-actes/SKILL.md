@@ -97,6 +97,9 @@ enregistrer()
 - Plusieurs actes qui, ensemble, ne laissent qu'une possibilité peuvent prouver un lien : expliquer le raisonnement en note.
 - Rien trouvé : `recherche(8, "AD21, mariages de Dijon 1855-1865", "Tables lues, pas de Delaforêt.")`.
 
+**Toujours garder le lien complet** de l'acte ou du registre, jamais la page d'accueil du site. Si le site n'a pas d'adresse
+stable : l'identifiant du registre, le fichier et la page, assez pour que la personne retrouve l'acte seule.
+
 Puis ajouter la transcription à `documents/SOURCES.md`. Après chaque génération : `python3 scripts/saisir.py bilan`.
 
 **Le build refuse des dates impossibles** (enfant né après la mort de son parent, couple dont les vies ne se croisent pas) :
@@ -111,7 +114,20 @@ donner à chaque fichier (`<clé>.jpg`, deuxième page `<clé>__2.jpg`), puis `p
 Quand il reste beaucoup d'actes datés à lire, donner à chaque sous-agent un lot de 5 à 10 (une zone, un site). Il ne connaît
 rien du dossier : utiliser le texte de `consignes-sous-agent.md`, à côté de cette fiche. Lui cherche et rapporte ; toi seul saisis.
 
-## 9. Vérifier notre fiabilité : la relecture à l'aveugle
+## 9. Repasser sur les liens prouvés
+Quand la personne veut être sûre, ou avant de bâtir haut sur une lignée.
+1. `python3 scripts/fragilite.py /tmp/fragilite.csv` classe les liens prouvés du plus fragile au plus solide, avec les raisons
+   (un seul acte, conjoint non nommé, homonyme connu, doute déjà noté…). Ce classement dit par où commencer, il ne prouve rien.
+2. Rouvrir l'acte **en image** (pas la transcription), chercher un homonyme, puis noter le résultat (barème dans `MODELE.md`) :
+```python
+verifier(8, "I16", "S12", 4, 3, 1, "Relu en image. Homonyme cherché dans les tables 1830-1840 de Dijon : aucun.")
+enregistrer()
+```
+3. Le commentaire dit toujours si un homonyme a été cherché, et où. Un lien douteux repasse « à vérifier » : noter ce qui
+   trancherait (quel acte, quel registre).
+4. D'abord les liens les plus risqués de la lignée directe. Cela consomme beaucoup : le dire avant, et procéder par lots.
+
+## 10. Vérifier notre fiabilité : la relecture à l'aveugle
 De temps en temps (après un gros lot, ou avant de partager l'arbre), faire relire une dizaine d'actes tirés au sort.
 1. `python3 scripts/relecture.py /tmp/relecture /tmp/cle.json 10` (changer le 4e nombre, la graine, pour un autre tirage).
 2. Lancer un **lecteur neuf** (sous-agent) qui ne reçoit que le chemin de `/tmp/relecture` : ni la clé, ni le dépôt, ni un nom.

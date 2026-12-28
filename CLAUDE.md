@@ -40,6 +40,7 @@ Le reste (cousins, soldats, noblesse) vient après, sauf si la personne le deman
 4. **Noter aussi les recherches sans résultat**, pour ne pas les refaire.
 5. **Tu es seul à écrire dans `data/`.** Les sous-agents cherchent et te rapportent.
 6. Dire à la personne ce qui est prouvé, probable ou incertain, sans l'embellir.
+7. **Toujours donner le lien complet de l'acte**, jamais l'accueil d'un site, pour qu'elle puisse contrôler elle-même.
 
 ## Trois choix à faire avant de commencer
 Les poser au début (fiche `demarrer`) et noter les réponses dans `NOTES.md` : les changer en route oblige à refaire.
@@ -76,6 +77,7 @@ artifact sans redemander (fiche `pages-et-publication`). **Jamais de partage pub
 | `scripts/saisir.py` | lire et écrire l'arbre ; `bilan`, `a-chercher`, `a-prouver`, `voir 12` |
 | `scripts/importer.py` | importer l'ascendance d'un arbre publié |
 | `scripts/build.py` | contrôler, puis générer les pages et le GEDCOM. À lancer après toute modification |
+| `scripts/fragilite.py` | classer les liens prouvés du plus fragile au plus solide (fiche `prouver-par-les-actes`) |
 | `scripts/fonds.py`, `scripts/actes.py` | fonds de carte ; images des actes |
 | `imports/` | les tableaux importés, gardés tels quels |
 | `documents/` | copies des actes, et `SOURCES.md` : leur transcription |

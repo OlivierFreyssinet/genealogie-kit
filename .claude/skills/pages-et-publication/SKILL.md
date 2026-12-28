@@ -11,10 +11,15 @@ description: Montrer l'arbre en pages web (éventail, arbre, carte, métiers), e
 3. `python3 -m http.server -d site/explorateur` (en arrière-plan), puis ouvrir http://localhost:8000. Ouvrir le fichier
    d'un double-clic ne marche pas.
 
-Quatre onglets : **Éventail** (cliquer un ancêtre le met au centre ; boutons de couleur par branche, preuve, siècle, métier,
-âge au décès, géographie), **Arbre** (avec les cousins), **Carte** (par année), **Métiers** (par année).
+Quatre onglets : **Éventail** (cliquer un ancêtre le met au centre ; la roue crantée choisit la forme et la couleur :
+géographie par défaut, preuve, siècle, métier, longévité, branche, année de naissance ; « + » déplie la légende), **Arbre** (avec les cousins), **Carte** (par année), **Métiers** (par année).
+
+## Les petits pays (couleur Géographie)
+Sans rien faire, une couleur par département ou région. Si la personne veut distinguer des pays plus petits (vallée, ancien
+pays, canton), les écrire dans `data/pays.json` (format dans `MODELE.md`), avec elle : ne pas inventer de découpage.
 
 ## Messages du build
+- « Communes à ranger dans data/pays.json » : les ajouter à un petit pays de leur région.
 - « Lieux absents de places.json » : ajouter ces communes, puis relancer.
 - « Intitulés absents de occupations.json » : ajouter le mot dans `terms` du métier qui convient, ou créer un métier dans la
   famille (`group`) la plus proche : soldat, marin, prêtre vont dans « Loi, charges et rentes », mineur dans « Bras loués ». Ne pas modifier la fiche de la personne.

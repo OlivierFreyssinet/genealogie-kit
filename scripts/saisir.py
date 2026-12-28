@@ -18,6 +18,8 @@ Dans un petit script Python (lancé depuis la racine du dossier) :
     fait(8, "naissance", "3 mars 1835", "Beaune", s)
     enregistrer()                                         # contrôle tout ; en cas d'erreur, rien n'est changé
 
+Repasser sur un lien déjà prouvé : verifier(8, "I16", s, 4, 4, 1, "Ce qui a été relu, l'homonyme cherché et où.")
+
 Une personne se désigne par son numéro Sosa (8) ou son identifiant ("I34").
 """
 import json, signal, subprocess, sys
@@ -108,6 +110,23 @@ def lier(parent, enfant, src=None, statut="unverified", confiance=None, criteres
     if confiance: r["confidence"], r["note"] = confiance, criteres
     _cite(a, src)
     return r
+
+
+def verifier(parent, enfant, sources, lecture, identite, appui, commentaire, refute=False):
+    """Note un contrôle d'un lien prouvé, l'acte relu en image ce jour-là (MODELE.md, « Les vérifications »).
+    lecture et identite sur 4, appui sur 2. Sous 3 en lecture ou en identité, le lien repasse « à vérifier » ;
+    refute=True, quand l'acte dit autre chose, l'écarte. Terminer par enregistrer()."""
+    a, b = ident(parent), ident(enfant)
+    r = next((r for r in R if r["type"] == "ParentChild" and r["person1"] == a and r["person2"] == b), None)
+    if not r or not (r["status"] == "proven" or r.get("reviews")): stop(f"aucun lien prouvé entre {nom(a)} et {nom(b)}")
+    srcs = [sources] if isinstance(sources, str) else list(sources)
+    if not srcs or not all(_lue(s) for s in srcs): stop("une vérification cite au moins un acte, et seulement des actes lus")
+    verdict = "refuted" if refute else "confirmed" if min(lecture, identite) >= 3 else "doubtful"
+    r.setdefault("reviews", []).append({"date": jour.today().isoformat(), "sources": srcs, "reading": lecture, "identity": identite,
+                                        "support": appui, "score": lecture + identite + appui, "result": verdict, "comment": commentaire})
+    r["status"] = {"confirmed": "proven", "doubtful": "unverified", "refuted": "disproven"}[verdict]
+    r["sources"] += [s for s in srcs if s not in r["sources"]]
+    return verdict
 
 
 def parent_de(enfant, qui):

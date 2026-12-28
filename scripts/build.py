@@ -16,6 +16,8 @@ MOI = "I1"                                                # la racine de l'arbre
 STATUTS = {"proven": "vérifié", "unverified": "à vérifier", "challenged": "hypothèse", "disproven": "écarté"}
 CONFIANCE = {"high": "fiable", "medium": "moyen", "low": "fragile"}   # du plus sûr au moins sûr, noms de GEDCOM X
 TYPES = {"record", "index", "tree", "website"}
+VERDICTS = {"confirmed": "confirmé", "doubtful": "douteux", "refuted": "réfuté"}
+GRILLE = {"reading": 4, "identity": 4, "support": 2}              # note sur 10 d'une vérification, voir MODELE.md
 AN = jour.today().year
 NOMS_MOIS = "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre"
 DATE = re.compile(rf"((vers|avant|après) )?((1er |[2-9] |[12]\d |3[01] )?({NOMS_MOIS}) )?\d{{4}}")
@@ -43,7 +45,7 @@ role = lambda i: "mère" if P[i]["gender"] == "Female" else "père"
 
 CHAMPS = {                                                # champ → obligatoire ? (MODELE.md)
     "personne": dict(id=1, given=1, surname=1, gender=1, usage=0, living=0, facts=0, occupation=0, occupationSources=0, note=0, sources=0, research=0),
-    "ParentChild": dict(type=1, person1=1, person2=1, status=1, sources=1, confidence=0, note=0),
+    "ParentChild": dict(type=1, person1=1, person2=1, status=1, sources=1, confidence=0, note=0, reviews=0),
     "Couple": dict(type=1, person1=1, person2=1, facts=0, note=0),
     "source": dict(id=1, type=1, title=1, about=1, read=1),
     "fait": dict(type=1, status=1, sources=1, date=0, place=0),
@@ -122,6 +124,20 @@ def controler():
         if x["status"] == "proven" and not any(S[s]["read"] for s in x["sources"] if s in S):
             err.append(f"{qui} : « proven » sans source lue")
 
+    def verifications(qui, r):
+        """Une vérification par passage, la dernière compte : on n'efface pas les précédentes."""
+        for v in r["reviews"]:
+            if not all(v.get(k) for k in ("date", "sources", "comment")) or v.get("result") not in VERDICTS:
+                err.append(f"{qui} : vérification incomplète (date, sources, result, comment)")
+            elif not all(isinstance(v.get(k), int) and 0 <= v[k] <= m for k, m in GRILLE.items()) or v.get("score") != sum(v[k] for k in GRILLE):
+                err.append(f"{qui} : note de vérification fausse ({' + '.join(f'{k} sur {m}' for k, m in GRILLE.items())} = score)")
+            elif any(s not in S or not S[s]["read"] for s in v["sources"]):
+                err.append(f"{qui} : vérification sans acte lu")
+            elif v["result"] == "confirmed" and (v["reading"] < 3 or v["identity"] < 3):
+                err.append(f"{qui} : « confirmed » demande au moins 3 en lecture et 3 en identité")
+        if r["status"] == "proven" and r["reviews"][-1].get("result") in ("doubtful", "refuted"):
+            err.append(f"{qui} : la dernière vérification ne confirme pas, le lien ne peut pas rester « proven »")
+
     vus, prouves = set(), Counter()
     for r in R:
         a, b = r["person1"], r["person2"]
@@ -141,6 +157,8 @@ def controler():
         if r["type"] == "ParentChild":
             if not P[b].get("living"):                    # les filiations des vivants se savent sans acte
                 preuve(qui, r)
+            if r.get("reviews"):
+                verifications(qui, r)
             if r["status"] == "proven":
                 prouves[b, role(a)] += 1
         for f in r.get("facts", []):
@@ -819,6 +837,9 @@ def noms_branches(asc):
 def carte(asc):
     """Les personnes et les lieux de l'onglet Carte. Les contours, dans fonds.json, ne changent pas."""
     lieux, inconnus = lire("places.json"), set()
+    # data/pays.json, facultatif : {"région": {"petit pays": ["commune", …]}}, pour la couleur Géographie.
+    decoupe = lire("pays.json") if (ROOT / "data/pays.json").exists() else {}
+    petits = {(r, c): z for r, zones in decoupe.items() for z, cs in zones.items() for c in cs}
     vies = Vies(asc)
     premier = vies.premier
 
@@ -832,7 +853,7 @@ def carte(asc):
         for r in COUPLES.values():
             if i in (r["person1"], r["person2"]):
                 for f in r.get("facts", []): place(f)
-    places, num, gens, idx = [], {}, [], {}
+    places, num, gens, idx, sans_petit = [], {}, [], {}, set()
 
     def rang_lieu(l):
         if not l:
@@ -841,7 +862,9 @@ def carte(asc):
         k = (l["name"], l["region"] if p == "France" or p in l["region"] else f'{l["region"]}, {p}')
         if k not in num:
             num[k] = len(places)
-            places.append([*k, l["lon"], l["lat"]])
+            z = petits.get((l["region"], l["name"]))
+            places.append([*k, l["lon"], l["lat"], *([z] if z else [])])
+            if not z and l["region"] in decoupe: sans_petit.add(l["name"])
         return num[k]
 
     for i, n in sorted(premier.items(), key=lambda x: x[1]):
@@ -874,6 +897,7 @@ def carte(asc):
                               branches=noms_branches(asc), views=vues(places, gens), de=de(prenom())))
     print(f"Carte : {len(gens)} ancêtres dans {len(places)} communes, {len(premier) - len(gens)} sans lieu connu"
           + (f". Lieux absents de places.json : {', '.join(sorted(inconnus))}" if inconnus else ""))
+    if sans_petit: print(f"Communes à ranger dans data/pays.json : {', '.join(sorted(sans_petit))}")
 
 
 # ---------- Métiers

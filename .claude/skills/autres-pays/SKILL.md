@@ -23,7 +23,9 @@ Garder l'orthographe d'origine (et l'alphabet d'origine), chercher aussi les gra
 ## Allemagne
 État civil (Standesamt) partout depuis 1876, plus tôt en Prusse (1874) et sur la rive gauche du Rhin (époque française).
 Avant : registres paroissiaux. **Matricula** (`https://data.matricula-online.eu`, gratuit, surtout catholique, aussi l'Autriche),
-**Archion** (`https://www.archion.de`, payant, protestant). Écriture gothique : à lire avec le modèle le plus fort.
+dont les conditions (clause 7, lues le 28 décembre 2026) interdisent la récupération automatisée ou systématique, agents IA
+compris : ne pas y ouvrir de registre, donner à la personne la page à consulter elle-même.
+**Archion** (`https://www.archion.de`, payant, protestant). Écriture gothique : lire les captures avec le modèle le plus fort.
 
 **Archion** interdit la lecture automatisée (vérifier ses conditions) : la personne feuillette, Claude lit ses captures.
 Depuis 1874-1876, l'état civil se demande par mail au Standesamt ou aux archives : demander d'abord si l'acte existe et son prix.
