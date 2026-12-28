@@ -153,7 +153,8 @@ payants.
 **Claude peut-il utiliser un site à ma place ?** Cela dépend des conditions du site : certains interdisent la lecture
 automatisée. Dans ce cas, tu feuillettes et tu lui envoies des captures.
 
-**Ma famille vient d'ailleurs.** La méthode est la même ; Claude a des fiches par pays. Plus on en sait sur le village d'origine,
+**Ma famille vient d'ailleurs.** La méthode est la même ; Claude a des fiches par pays. Il sait aussi consulter un [annuaire public de sources
+par pays](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2), tenu par Dan Munz. Plus on en sait sur le village d'origine,
 mieux c'est.
 
 **Les pages peuvent-elles être dans une autre langue ?** Elles sont en français. Claude peut les traduire, demande-le au début.

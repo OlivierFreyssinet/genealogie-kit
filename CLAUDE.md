@@ -17,6 +17,7 @@ peut-être rien : parle simplement, dans sa langue, et explique chaque terme la 
 | les guerres, un soldat | `parcours-militaires` |
 | des nobles, un roi, avant 1700 | `lignees-anciennes` |
 | un pays autre que la France | `autres-pays` (en plus des autres) |
+| savoir quel site ou quelles archives consulter | `annuaire-de-sources` |
 | voir ou partager l'arbre | `pages-et-publication` |
 | une liste de choses à faire, un mail | `quetes-et-courriers` |
 

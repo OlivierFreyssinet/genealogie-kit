@@ -7,6 +7,8 @@ description: Chercher des ancêtres hors de France (Allemagne, Suisse, Autriche,
 La méthode ne change pas (arbres publiés, puis actes, génération par génération). Les sources, si. Les indications ci-dessous sont
 des points de départ : **vérifier en ligne** ce qui existe aujourd'hui pour la région et la confession précises.
 
+Pour une liste de sites par pays : fiche `annuaire-de-sources`.
+
 ## Pour n'importe quel pays
 1. Trouver le **village exact** : sans lui, presque rien n'est possible. Papiers de naturalisation, livret de famille, dos de
    photos, registres d'immigration, acte de mariage ou de décès en France.

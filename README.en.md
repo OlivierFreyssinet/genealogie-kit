@@ -146,7 +146,7 @@ an account. Geneanet has a free account, enough to start. Some foreign sites cha
 **Can Claude use any site for me?** It depends on the site's terms: some forbid automated reading. In that case you browse and
 send it screenshots.
 
-**My family is from somewhere else.** The method is the same; Claude has notes by country. The more you know about the village of
+**My family is from somewhere else.** The method is the same; Claude has notes by country, and can use a [public directory of sources by country](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2) kept by Dan Munz. The more you know about the village of
 origin, the better.
 
 **Can the pages be in another language?** They are in French. Claude can translate them: ask at the start.
